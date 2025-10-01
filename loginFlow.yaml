@@ -1,0 +1,44 @@
+appId: com.careem.acma.qa
+---
+# - launchApp:
+#     clearState: true
+
+
+- extendedWaitUntil:
+    visible: Continue with phone number 
+    optional: true 
+    timeout: 60000
+
+- tapOn: Continue with phone number
+
+
+- tapOn:
+    id: country_model
+
+- hideKeyboard
+- tapOn:
+    id: search_edit_text
+
+- inputText: united
+
+- tapOn: United Arab Emirates
+
+- tapOn:
+    id: phone_number_edittext
+- inputText: "520800505"
+
+- hideKeyboard
+
+- assertVisible:
+    text: "Continue"
+    optional: true
+    label: Check if My Button is visible (non-blocking)
+- tapOn:
+    id: btn_continue
+
+- tapOn:
+    id: edit_otp_code
+- inputText: "1234"
+
+- tapOn: I'll do this later
+

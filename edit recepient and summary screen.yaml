@@ -1,0 +1,80 @@
+appId: com.careem.acma.qa
+---
+# - launchApp:
+#     clearState: true
+
+- runFlow: ./loginFlow.yaml
+
+
+# - tapOn: Jordan
+# - tapOn: India
+# - tapOn: Continue
+# - runFlow: 
+#     when:
+#         visible: Cross
+#     commands:
+#         - tapOn: Cross
+# - extendedWaitUntil:
+#     visible: India
+#     optional: true
+#     timeout: 20000
+- tapOn:
+    point: 27%,37%
+- eraseText
+- inputText: "10000"
+- eraseText
+- inputText: "100000"
+- hideKeyboard
+- tapOn: Continue
+- tapOn: moreVertical
+- tapOn: See recipient details
+- tapOn: edit
+- extendedWaitUntil:
+    visible: Business name
+    optional: true
+    timeout: 20000
+- tapOn:
+    point: 40%,48%
+- eraseText
+- inputText: "Mm Un"
+- hideKeyboard
+- tapOn: Save
+- runFlow: 
+    when:
+        visible: Mm Un
+    commands:
+        - tapOn: Mm Un
+- scrollUntilVisible:
+    element: "Purpose of transfer" 
+    direction: DOWN
+- tapOn:
+    text: Edit
+    index: 1
+- tapOn: Personal and recreational services
+- tapOn:
+    text: Edit
+    index: 2
+- tapOn: Savings
+- tapOn: Confirm and pay
+- tapOn: Use PIN
+- tapOn: Enter password
+- inputText: '315049'
+- tapOn: Confirm
+- extendedWaitUntil:
+    visible: OTP
+    optional: true
+    timeout: 20000
+- tapOn:
+    point: 6%,28%
+- inputText: '1234'
+- runFlow: 
+    when:
+        visible: Upload document
+    commands:
+        - tapOn: Purpose of transfer
+        - tapOn: Description of the service
+        - tapOn: Proceed to upload
+        - tapOn: Choose from gallery
+        - tapOn: Photo taken on 22 Sept 2025 7:37 pm
+        - tapOn: Submit
+
